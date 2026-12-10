@@ -199,7 +199,7 @@ Versioning needs `versioning_configuration { status = "Enabled" }` and encryptio
 
 </details>
 
-Notes: the lifecycle resource must wait for versioning (`depends_on`), and the policy must wait for the public access block, or AWS rejects one of them with a conflict. When Terraform says "Conflict" or "OperationAborted", that is a dependency you did not write down.
+Notes: `depends_on` sets the **order**, nothing more. The lifecycle resource is created after versioning, and the policy after the public access block, because otherwise AWS can reject one of the two calls with a conflict. It is not a condition ("no versioning, no rule"): Terraform still checks each resource on its own against the real bucket. When Terraform says "Conflict" or "OperationAborted", that is an order you did not write down.
 
 > [!NOTE]
 > **Think** Why does the lifecycle rule need a *noncurrent* version rule as well? What would happen to your storage bill after a year if it only expired current versions?
