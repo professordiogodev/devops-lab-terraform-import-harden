@@ -31,7 +31,7 @@
 
 ## 🎬 The situation
 
-<p align="center"><img src="assets/gifs/situation.gif?v=9fbdd470" width="640" alt="Code, state and the real bucket: the bucket is adopted into state, then the plan shows no changes"></p>
+<p align="center"><img src="assets/gifs/situation.gif?v=0fe70eab" width="640" alt="Code, state and the real bucket: the bucket is adopted into state, then the plan shows no changes"></p>
 
 An audit flagged a marketing bucket: three months of customer click data, no owner, no versioning, no rules, created by hand. Your senior engineer: *"Find out what it holds and take it over."* Making a new bucket and copying the data would break every link to the old one, so you **adopt** the existing bucket with an `import` block instead.
 
